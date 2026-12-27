@@ -111,6 +111,50 @@
     .settings-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
     .toggle{display:flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--ivory);font-size:.78rem}
     .personal-card{background:radial-gradient(ellipse at top,#17634d,#082f27 70%);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,46px);text-align:center}
+
+
+    /* User-supplied Ramadan greeting artwork */
+    .greeting-image-wrap{
+      width:min(100%,560px);margin:26px auto 18px;
+      border:1px solid #d9bd78;border-radius:12px;overflow:hidden;
+      background:#062c25;box-shadow:0 18px 55px #0006,0 0 0 5px #d9bd7812;
+    }
+    .greeting-image{display:block;width:100%;height:auto;object-fit:contain}
+
+    /* Premium shareable Ramadan greeting card */
+    .greeting-art{
+      position:relative;isolation:isolate;overflow:hidden;
+      width:min(100%,620px);min-height:410px;margin:28px auto 18px;
+      padding:clamp(26px,5vw,48px) 22px 30px;text-align:center;
+      border:1px solid #d9bd78;border-radius:8px;
+      background:
+        radial-gradient(ellipse at 50% 0%,rgba(212,180,104,.20),transparent 48%),
+        radial-gradient(ellipse at 50% 100%,rgba(18,112,82,.45),transparent 55%),
+        linear-gradient(145deg,#062c25 0%,#0b4939 48%,#05271f 100%);
+      box-shadow:0 18px 55px #0005,inset 0 0 0 6px #d9bd7812,inset 0 0 45px #0004;
+    }
+    .greeting-art:before,.greeting-art:after{
+      content:"۞";position:absolute;z-index:-1;color:#e2c47b55;font-size:76px;line-height:1
+    }
+    .greeting-art:before{top:13px;left:17px}
+    .greeting-art:after{right:17px;bottom:13px;transform:rotate(22deg)}
+    .card-inner-border{position:absolute;inset:10px;border:1px solid #e4c98266;pointer-events:none}
+    .card-topline{font-size:.65rem;letter-spacing:.28em;color:#e8d49b;text-transform:uppercase}
+    .card-crescent{font:76px/1 var(--serif);color:#f0d68e;margin:12px 0 4px;text-shadow:0 0 24px #e6c87966}
+    .card-stars{color:#e8d49b;letter-spacing:.7em;font-size:.8rem;margin:4px 0 14px}
+    .greeting-art h3{font:600 clamp(2.3rem,7vw,3.65rem)/.98 var(--serif);color:#f2d995;margin:8px 0 10px;text-shadow:0 4px 22px #0007}
+    .card-recipient{font:500 clamp(1.15rem,3.8vw,1.55rem)/1.3 var(--serif);color:#fff5d9;overflow-wrap:anywhere;margin:12px auto 10px}
+    .card-wish{max-width:430px;margin:0 auto;color:#e5e9dd;font-size:.88rem;line-height:1.8}
+    .card-divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:20px auto 13px;color:#e6ca83}
+    .card-divider:before,.card-divider:after{content:"";width:52px;height:1px;background:linear-gradient(90deg,transparent,#d9bd78)}
+    .card-divider:after{transform:rotate(180deg)}
+    .card-mosque{display:block;width:min(100%,420px);height:88px;margin:14px auto -30px;opacity:.9}
+    .card-signature{position:relative;margin-top:25px;color:#e6ce91;font:600 1.05rem var(--serif);letter-spacing:.05em}
+    .card-sms{max-width:620px;margin:0 auto;color:var(--muted);font-size:.82rem;white-space:pre-line;line-height:1.7}
+    .day .greeting-art{background:radial-gradient(ellipse at 50% 0%,#fff1c9,transparent 50%),linear-gradient(145deg,#174c3c,#276b50 55%,#123d31)}
+    .day .greeting-art h3,.day .card-recipient{color:#fff2cf}
+    @media(max-width:480px){.greeting-art{min-height:390px;padding:28px 17px 25px}.card-mosque{height:76px}.card-crescent{font-size:68px}}
+
     .personal-card .name-input{width:min(100%,420px);margin:12px auto}
     .preview{font:600 clamp(1.8rem,5vw,3rem)/1.15 var(--serif);color:var(--gold-light);margin:22px auto 10px;overflow-wrap:anywhere}
     .personal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -298,9 +342,12 @@
       <div class="personal-card">
         <label for="nameInput" class="muted" data-en="Who is this greeting for?" data-bn="কার জন্য এই শুভেচ্ছা?">Who is this greeting for?</label><br>
         <input class="name-input" id="nameInput" type="text" maxlength="40" placeholder="Enter a name / নাম লিখুন" autocomplete="off">
-        <div class="preview" id="greetingPreview">Ramadan Mubarak!</div>
-        <p class="muted" id="greetingSub">May your days be filled with peace, patience and blessings.</p>
-        <div class="status" id="greetingSms" aria-live="polite" style="max-width:650px;margin:18px auto 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.13);white-space:pre-line;line-height:1.65;text-align:center">Ramadan Mubarak!&#10;May this blessed month bring peace, mercy and blessings to your life.</div>
+        <figure class="greeting-image-wrap">
+          <img class="greeting-image" id="greetingArtwork"
+               src="ramadan-greeting-card.webp"
+               alt="Royal emerald and antique gold Ramadan Mubarak 2027 greeting card addressed to Mehedi">
+        </figure>
+        <p class="card-sms" id="greetingSms" aria-live="polite">Ramadan Mubarak!&#10;May this blessed month bring peace, mercy and blessings to your life.</p>
         <div class="personal-actions">
           <button class="btn primary" id="shareBtn" type="button" data-en="Share greeting ↗" data-bn="শুভেচ্ছা শেয়ার করুন ↗">Share greeting ↗</button>
           <button class="btn ghost" id="copyBtn" type="button" data-en="Copy message" data-bn="মেসেজ কপি করুন">Copy message</button>
@@ -358,14 +405,18 @@
     function openGreetingJourney(){
       $("intro").classList.add("hide");
       if(hasPersonalName){
-        // Smoothly travel from the beginning through the full page to the personalized SMS.
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const hero = $("home");
+        const target = $("greeting");
+        // Start at the main hero, then smoothly travel down the full page to Greeting.
+        window.scrollTo({top:0,behavior:"auto"});
+        if(hero) hero.scrollIntoView({behavior:"auto",block:"start"});
         window.setTimeout(()=>{
-          const target=$("greeting");
           target.scrollIntoView({
-            behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+            behavior:reduced?"auto":"smooth",
             block:"start"
           });
-        },180);
+        }, reduced ? 80 : 450);
       }
     }
     $("enterBtn").addEventListener("click", openGreetingJourney);
@@ -487,15 +538,17 @@
     function updateGreeting(){
       const name=$("nameInput").value.trim().slice(0,40);
       if(language==="bn"){
-        const title=name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!";
-        const wish="এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও বরকত বয়ে আনুক।";
+        const title=name?`রমজানের শুভেচ্ছা, ${name}`:"আপনার জন্য রমজানের শুভেচ্ছা";
+        const wish="এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও অফুরন্ত বরকত বয়ে আনুক।";
         $("greetingPreview").textContent=title;
-        $("greetingSms").textContent=title+"\n"+wish;
+        $("cardWish").textContent=wish;
+        $("greetingSms").textContent=(name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!")+"\n"+wish;
       }else{
-        const title=name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!";
-        const wish="May this blessed month bring peace, mercy and blessings to your life.";
+        const title=name?`For ${name}, with warm wishes`:"Wishing you a blessed Ramadan";
+        const wish="May this blessed month bring peace to your heart, mercy to your home, and countless blessings to your life.";
         $("greetingPreview").textContent=title;
-        $("greetingSms").textContent=title+"\n"+wish;
+        $("cardWish").textContent=wish;
+        $("greetingSms").textContent=(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!")+"\n"+wish;
       }
     }
     $("nameInput").addEventListener("input",updateGreeting);
