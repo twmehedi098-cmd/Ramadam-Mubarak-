@@ -446,7 +446,8 @@
       $("heroSubtitle").textContent=next==="bn"
         ?"এই পবিত্র মাস আপনার হৃদয়ে শান্তি, ঘরে আলো এবং প্রতিটি মুহূর্তে বরকত বয়ে আনুক।"
         :"May this Ramadan bring peace to your heart, light to your home, and blessings to every moment.";
-      $("greetingSub").textContent=next==="bn"
+      const greetingSub=$("greetingSub");
+      if(greetingSub) greetingSub.textContent=next==="bn"
         ?"আপনার প্রতিটি দিন শান্তি, ধৈর্য ও বরকতে ভরে উঠুক।"
         :"May your days be filled with peace, patience and blessings.";
       updateGreeting();
@@ -537,17 +538,19 @@
     // Personalized greeting: textContent only; no HTML injection or server submission.
     function updateGreeting(){
       const name=$("nameInput").value.trim().slice(0,40);
+      const preview=$("greetingPreview");
+      const wishEl=$("cardWish");
       if(language==="bn"){
         const title=name?`রমজানের শুভেচ্ছা, ${name}`:"আপনার জন্য রমজানের শুভেচ্ছা";
         const wish="এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও অফুরন্ত বরকত বয়ে আনুক।";
-        $("greetingPreview").textContent=title;
-        $("cardWish").textContent=wish;
+        if(preview) preview.textContent=title;
+        if(wishEl) wishEl.textContent=wish;
         $("greetingSms").textContent=(name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!")+"\n"+wish;
       }else{
         const title=name?`For ${name}, with warm wishes`:"Wishing you a blessed Ramadan";
         const wish="May this blessed month bring peace to your heart, mercy to your home, and countless blessings to your life.";
-        $("greetingPreview").textContent=title;
-        $("cardWish").textContent=wish;
+        if(preview) preview.textContent=title;
+        if(wishEl) wishEl.textContent=wish;
         $("greetingSms").textContent=(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!")+"\n"+wish;
       }
     }
