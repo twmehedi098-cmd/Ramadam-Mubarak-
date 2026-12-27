@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#062b24">
+  <meta name="description" content="A royal emerald and antique-gold Ramadan Mubarak 2027 greeting experience.">
+  <meta property="og:title" content="Ramadan Mubarak 2027">
+  <meta property="og:description" content="A peaceful Ramadan greeting experience by Mehedi Hassan Nishad.">
+  <meta property="og:type" content="website">
+  <title>Ramadan Mubarak 2027 — Mehedi Hassan Nishad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950:#062b24; --emerald-900:#083a30; --emerald-800:#105343;
+      --emerald-700:#17634d; --gold:#c6a15b; --gold-light:#e3c982;
+      --ivory:#f6f0e3; --muted:#b8c5bc; --panel:rgba(9,48,40,.72);
+      --line:rgba(227,201,130,.22); --shadow:rgba(0,0,0,.35);
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Inter", Arial, sans-serif;
+      --bn:"Noto Sans Bengali", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--emerald-950);color:var(--ivory);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+    body.bn{font-family:var(--bn)}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .noise{position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f4dfaa;opacity:.5;animation:twinkle 4s ease-in-out infinite alternate}
+    @keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
+    .intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,#145544 0%,#083a30 45%,#041d19 100%);transition:opacity .8s ease,visibility .8s}
+    .intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-inner{max-width:650px;animation:introRise 1.2s ease both}
+    @keyframes introRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .intro-moon{font-size:clamp(76px,15vw,126px);color:var(--gold-light);filter:drop-shadow(0 0 28px #d9b86a66);line-height:1.2}
+    .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--gold-light);font-weight:600}
+    .intro h1{font:600 clamp(2.5rem,8vw,5rem)/.98 var(--serif);margin:14px 0;color:var(--ivory)}
+    .intro p{color:var(--muted);margin:14px 0 28px}
+    .skip{position:absolute;right:22px;top:20px;background:transparent;border:1px solid var(--line);color:var(--ivory);border-radius:30px;padding:9px 16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--gold);border-radius:999px;padding:12px 21px;min-height:46px;text-decoration:none;font-weight:600;font-size:.88rem;transition:.25s}
+    .btn.primary{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#17362b;border:0;box-shadow:0 8px 28px #c6a15b26}
+    .btn.ghost{background:#ffffff08;color:var(--ivory)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
+    header{position:sticky;top:0;z-index:10;background:#062b24d9;backdrop-filter:blur(16px);border-bottom:1px solid #e3c9821c}
+    .nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font:700 1.2rem var(--serif);color:var(--gold-light);white-space:nowrap;text-decoration:none}
+    .nav-actions{display:flex;align-items:center;gap:8px}
+    .nav-btn{border:1px solid var(--line);background:#ffffff08;color:var(--ivory);border-radius:30px;padding:8px 12px;font-size:.78rem;min-height:38px}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:.78rem}
+    .nav-links a:hover{color:var(--gold-light)}
+    main{position:relative;z-index:1}
+    .hero{
+      min-height:clamp(920px,178vw,1320px);
+      display:grid;place-items:center;text-align:center;position:relative;isolation:isolate;overflow:hidden;
+      padding:110px 20px 390px;background-color:#031b15;
+      background-image:linear-gradient(180deg,rgba(0,18,13,.16) 0%,rgba(0,22,16,.08) 42%,rgba(0,12,9,.04) 72%,rgba(0,12,9,.35) 100%),url('ramadan-background.webp');
+      background-size:cover;background-position:center center;background-repeat:no-repeat;
+    }
+    .hero:before,.hero:after{content:"";position:absolute;pointer-events:none}
+    .hero:before{inset:0;z-index:0;background:linear-gradient(90deg,rgba(0,20,14,.16),transparent 24%,transparent 76%,rgba(0,20,14,.16)),linear-gradient(180deg,rgba(0,16,12,.08),transparent 25%,transparent 72%,rgba(0,12,8,.22))}
+    .hero:after{height:190px;bottom:0;left:0;right:0;background:linear-gradient(0deg,#031b15 0%,rgba(3,27,21,.72) 22%,transparent 100%);z-index:2}
+    .hero-content{position:relative;z-index:3;max-width:850px;margin-top:-90px;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+    .hero h1{font:600 clamp(3.1rem,9vw,7rem)/.88 var(--serif);letter-spacing:-.035em;margin:20px 0;color:var(--ivory);text-shadow:0 8px 35px #0009}
+    .hero h1 span{display:block;color:var(--gold-light);font-size:.72em;margin-top:14px;letter-spacing:.04em}
+    .hero-sub{max-width:620px;margin:24px auto;color:#f0f3e9;font-size:clamp(.95rem,2vw,1.12rem);text-shadow:0 2px 12px #000}
+    .hero-sub.bn{font-family:var(--bn)}
+    .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .moon-scene,.lantern,.arch{display:none!important}
+    .section{max-width:1100px;margin:auto;padding:90px 22px;position:relative}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 42px}
+    .section-kicker{font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .section h2{font:600 clamp(2.4rem,5vw,3.7rem)/1 var(--serif);margin:12px 0;color:var(--ivory)}
+    .section-head p{color:var(--muted);margin:14px auto 0}
+    .ornament{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--gold);margin:15px 0}
+    .ornament:before,.ornament:after{content:"";height:1px;width:55px;background:linear-gradient(90deg,transparent,var(--gold))}
+    .ornament:after{transform:rotate(180deg)}
+    .count-card{background:linear-gradient(145deg,#105343b8,#062b24e8);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 70px #0003;text-align:center;position:relative;overflow:hidden}
+    .count-card:before{content:"۞";position:absolute;font-size:230px;line-height:1;color:#e3c98208;right:-20px;top:-50px}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:680px;margin:28px auto 18px;position:relative}
+    .time-box{border:1px solid #e3c98238;background:#041f1a80;border-radius:17px;padding:18px 8px}
+    .time-box strong{display:block;font:600 clamp(2rem,6vw,3.5rem)/1 var(--serif);color:var(--gold-light);font-variant-numeric:tabular-nums}
+    .time-box span{font-size:.68rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .notice{font-size:.78rem;color:var(--muted);max-width:650px;margin:14px auto 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:0 15px 45px #0002}
+    .panel h3{font:600 1.8rem var(--serif);color:var(--gold-light);margin:0 0 12px}
+    .arabic{font:2rem/1.9 "Amiri",serif;text-align:center;direction:rtl;color:#f3dfaa;margin:18px 0}
+    .meaning{color:#e4e9e3}
+    .source{font-size:.75rem;color:var(--gold);margin-top:18px}
+    .quote-mark{font:5rem/.6 var(--serif);color:#c6a15b88}
+    .quote-text{font:600 1.65rem/1.3 var(--serif);color:var(--ivory);margin:12px 0}
+    .prayer-panel{background:linear-gradient(140deg,#105343aa,#062b24);border:1px solid var(--line);border-radius:24px;padding:28px}
+    .prayer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+    .prayer-top h3{font:600 2rem var(--serif);margin:0;color:var(--gold-light)}
+    .muted{color:var(--muted);font-size:.82rem}
+    .location-form{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    .location-form input,.name-input{background:#031f1a;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ivory);min-height:46px;min-width:0}
+    .location-form input{flex:1;min-width:170px}
+    .prayers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+    .prayer{background:#ffffff08;border:1px solid #e3c98225;border-radius:14px;padding:15px 8px;text-align:center}
+    .prayer span{display:block;font-size:.72rem;color:var(--muted)}
+    .prayer strong{display:block;font:600 1.25rem var(--serif);color:var(--gold-light);margin-top:4px}
+    .status{font-size:.78rem;color:var(--muted);margin-top:14px;min-height:22px}
+    .settings-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .toggle{display:flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid var(--line);border-radius:30px;padding:7px 12px;color:var(--ivory);font-size:.78rem}
+    .personal-card{background:radial-gradient(ellipse at top,#17634d,#082f27 70%);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,46px);text-align:center}
+    .personal-card .name-input{width:min(100%,420px);margin:12px auto}
+    .preview{font:600 clamp(1.8rem,5vw,3rem)/1.15 var(--serif);color:var(--gold-light);margin:22px auto 10px;overflow-wrap:anywhere}
+    .personal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+    footer{border-top:1px solid var(--line);background:#041f1a;padding:36px 20px;text-align:center;color:var(--muted);font-size:.8rem}
+    footer strong{color:var(--gold-light);font-family:var(--serif);font-size:1.1rem}
+    .footer-credit{margin-top:8px}
+    .backtop{position:fixed;right:17px;bottom:17px;z-index:8;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0b4638;color:var(--gold-light);font-size:1.2rem}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .day{--emerald-950:#e9e4d7;--emerald-900:#e4eadf;--emerald-800:#d4e1d4;--ivory:#173b30;--muted:#52675d;--panel:rgba(255,255,255,.72);--line:rgba(130,99,43,.25);--gold-light:#96702e}
+    .day body{background:#e9e4d7;color:#173b30}
+    .day header{background:#e9e4d7e8}
+    .day .hero{background:radial-gradient(ellipse at 50% 35%,#d5e5d5,#b9d0bf 48%,#e9e4d7 100%)}
+    .day .hero-sub{color:#34584a}
+    .day .hero:after{background:linear-gradient(0deg,#dfe6d9,transparent)}
+    .day .arch{filter:sepia(.2)}
+    .day .count-card,.day .prayer-panel,.day .personal-card{background:linear-gradient(145deg,#d7e4d6,#f4f0e5)}
+    .day .time-box,.day .prayer{background:#ffffff99}
+    .day .meaning{color:#294b3d}
+    .day .panel{background:#ffffffb8}
+    .day .quote-text{color:#173b30}
+    .day footer{background:#dce5d9}
+    .day .location-form input,.day .name-input{background:#fff;color:#173b30}
+    .day .nav-btn,.day .toggle{color:#173b30;background:#ffffff88}
+    .day .nav-links a{color:#52675d}
+    @media(max-width:800px){.nav-links{display:none}.grid-2{grid-template-columns:1fr}.prayers{grid-template-columns:repeat(3,1fr)}.hero{min-height:700px}.moon-scene{right:5%;top:12%;opacity:.55}.arch{height:175px}}
+    @media(max-width:480px){.nav{padding:10px 14px}.brand{font-size:1.05rem}.nav-actions{gap:5px}.nav-btn{padding:7px 9px;font-size:.72rem}.hero{padding:95px 18px 130px;min-height:680px}.hero h1{font-size:3.3rem}.lantern{scale:.75}.countdown{gap:7px}.time-box{padding:14px 3px;border-radius:12px}.time-box span{font-size:.56rem;letter-spacing:.06em}.section{padding:68px 16px}.prayer-panel{padding:20px 14px}.prayer{padding:12px 4px}.prayer strong{font-size:1.1rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  
+
+  </style>
+</head>
+<body>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+
+  <section class="intro" id="intro" aria-label="Welcome">
+    <button class="skip" id="skipIntro">Skip ✦</button>
+    <div class="intro-inner">
+      <div class="intro-moon" aria-hidden="true">☾</div>
+      <div class="eyebrow">A season of mercy · 2027</div>
+      <h1>Ramadan<br><span style="color:var(--gold-light)">Mubarak</span></h1>
+      <p>A quiet moment of reflection, gratitude and light.</p>
+      <button class="btn primary" id="enterBtn">Enter Experience <span>→</span></button>
+    </div>
+  </section>
+
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">☾ Ramadan 2027</a>
+      <div class="nav-links">
+        <a href="#countdown" data-en="Countdown" data-bn="কাউন্টডাউন">Countdown</a>
+        <a href="#dua" data-en="Dua & Reflection" data-bn="দোয়া ও ভাবনা">Dua & Reflection</a>
+        <a href="#prayer" data-en="Prayer Times" data-bn="নামাজের সময়">Prayer Times</a>
+        <a href="#greeting" data-en="Create Greeting" data-bn="শুভেচ্ছা তৈরি">Create Greeting</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn" id="langBtn" aria-label="Switch language">বাংলা</button>
+        <button class="nav-btn" id="themeBtn" aria-label="Toggle day and night theme">☼ Day</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="moon-scene" aria-hidden="true"></div>
+      <div class="lantern l1" aria-hidden="true"></div><div class="lantern l2" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow" data-en="The blessed month returns" data-bn="আবারও ফিরে আসছে বরকতময় মাস">The blessed month returns</div>
+        <h1>Ramadan <span>Mubarak 2027</span></h1>
+        <p class="hero-sub" id="heroSubtitle">May this Ramadan bring peace to your heart, light to your home, and blessings to every moment.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#countdown" data-en="Explore Ramadan ↓" data-bn="রমজান ঘুরে দেখুন ↓">Explore Ramadan ↓</a>
+          <a class="btn ghost" href="#greeting" data-en="Create a greeting ✧" data-bn="শুভেচ্ছা তৈরি করুন ✧">Create a greeting ✧</a>
+        </div>
+      </div>
+      <div class="arch" aria-hidden="true">
+        <svg viewBox="0 0 1440 330" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mosqueFar" x2="0" y2="1"><stop stop-color="#28584c"/><stop offset="1" stop-color="#0a3029"/></linearGradient>
+            <linearGradient id="mosque" x2="0" y2="1"><stop stop-color="#145044"/><stop offset=".55" stop-color="#07372e"/><stop offset="1" stop-color="#021713"/></linearGradient>
+            <linearGradient id="domeGold" x2="0" y2="1"><stop stop-color="#d8bd7b"/><stop offset=".45" stop-color="#947443"/><stop offset="1" stop-color="#3c4b37"/></linearGradient>
+            <linearGradient id="windowGlow" x2="0" y2="1"><stop stop-color="#ffe9a9"/><stop offset="1" stop-color="#b77d37"/></linearGradient>
+            <filter id="mosqueGlow"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <!-- distant skyline -->
+          <path fill="url(#mosqueFar)" opacity=".72" d="M0 330V235h75v-46h16v46h62v-70q0-25 25-25t25 25v70h42v-42h36v42h46v-82q0-22 22-22t22 22v82h65v-34h28v34h40v-75q0-18 18-18t18 18v75h50v-45q0-62 65-88 65 26 65 88v45h55v-52h24v52h55v-35h30v35h60v-68q0-20 20-20t20 20v68h70v-48q0-58 60-82 60 24 60 82v48h75v-36h25v36h90v95z"/>
+          <!-- main mosque silhouette -->
+          <path fill="url(#mosque)" d="M0 330V268h115v-42h34v42h80v-76h24v-42q0-12 12-12t12 12v42h24v76h78v-20h48v20h56v-54q0-19 19-19t19 19v54h44v-82q0-94 94-126 94 32 94 126v82h48v-56h35v56h62v-30h40v30h55v-70h24v-50q0-13 13-13t13 13v50h24v70h54v-84q0-78 78-106 78 28 78 106v84h100v62z"/>
+          <!-- central dome ribs and finial -->
+          <path d="M589 126q94-32 188 0" fill="none" stroke="#e3c982" stroke-opacity=".28" stroke-width="2"/>
+          <path d="M683 80v-20m-7 20h14" stroke="#d9bd78" stroke-width="2" opacity=".8"/>
+          <path d="M1040 172q78-28 156 0" fill="none" stroke="#d9bd78" stroke-opacity=".24" stroke-width="2"/>
+          <!-- minaret details -->
+          <g fill="#d9bd78" opacity=".8">
+            <path d="M125 226h3v-66h-3zM121 160l5-12 5 12zM1120 246h3v-76h-3zM1116 170l5-13 5 13zM1320 246h3v-60h-3zM1316 186l5-12 5 12z"/>
+          </g>
+          <!-- softly glowing arched windows -->
+          <g fill="url(#windowGlow)" opacity=".78">
+            <path d="M292 278v-20a8 8 0 0 1 16 0v20z"/><path d="M345 278v-20a8 8 0 0 1 16 0v20z"/>
+            <path d="M570 318v-34a12 12 0 0 1 24 0v34z"/><path d="M635 318v-34a12 12 0 0 1 24 0v34z"/>
+            <path d="M780 318v-34a12 12 0 0 1 24 0v34z"/><path d="M845 318v-34a12 12 0 0 1 24 0v34z"/>
+            <path d="M1000 278v-25a9 9 0 0 1 18 0v25z"/><path d="M1050 278v-25a9 9 0 0 1 18 0v25z"/>
+            <path d="M1210 278v-24a9 9 0 0 1 18 0v24z"/><path d="M1260 278v-24a9 9 0 0 1 18 0v24z"/>
+          </g>
+          <path fill="#020f0d" opacity=".9" d="M0 318h1440v12H0z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section reveal" id="countdown">
+      <div class="section-head">
+        <div class="section-kicker" data-en="A blessed beginning" data-bn="বরকতময় শুরুর অপেক্ষায়">A blessed beginning</div>
+        <h2 data-en="Ramadan Countdown" data-bn="রমজানের কাউন্টডাউন">Ramadan Countdown</h2>
+        <div class="ornament">✧</div>
+        <p data-en="A little time until a month of reflection, patience and generosity." data-bn="আত্মশুদ্ধি, ধৈর্য ও উদারতার মাসের অপেক্ষায় আর অল্প কিছু সময়।">A little time until a month of reflection, patience and generosity.</p>
+      </div>
+      <div class="count-card">
+        <div class="eyebrow" id="countLabel">Estimated start · Bangladesh</div>
+        <div class="countdown" aria-live="off">
+          <div class="time-box"><strong id="days">--</strong><span data-en="Days" data-bn="দিন">Days</span></div>
+          <div class="time-box"><strong id="hours">--</strong><span data-en="Hours" data-bn="ঘণ্টা">Hours</span></div>
+          <div class="time-box"><strong id="minutes">--</strong><span data-en="Minutes" data-bn="মিনিট">Minutes</span></div>
+          <div class="time-box"><strong id="seconds">--</strong><span data-en="Seconds" data-bn="সেকেন্ড">Seconds</span></div>
+        </div>
+        <p class="notice" id="dateNotice">Estimated date only. The beginning of Ramadan in Bangladesh depends on the moon sighting and the official local announcement.</p>
+      </div>
+    </section>
+
+    <section class="section reveal" id="dua">
+      <div class="section-head">
+        <div class="section-kicker" data-en="Words for the heart" data-bn="হৃদয়ের জন্য কিছু কথা">Words for the heart</div>
+        <h2 data-en="Dua & Reflection" data-bn="দোয়া ও আত্মচিন্তা">Dua & Reflection</h2>
+        <div class="ornament">۞</div>
+      </div>
+      <div class="grid-2">
+        <article class="panel">
+          <h3 data-en="A beautiful Quranic dua" data-bn="কুরআনের একটি সুন্দর দোয়া">A beautiful Quranic dua</h3>
+          <div class="arabic" lang="ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+          <p class="meaning" data-en="Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire." data-bn="হে আমাদের প্রতিপালক! আমাদের দুনিয়াতে কল্যাণ দান করুন এবং আখিরাতেও কল্যাণ দান করুন। আর আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।">Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.</p>
+          <div class="source">Source: Qur’an · Surah Al-Baqarah 2:201</div>
+        </article>
+        <article class="panel">
+          <div class="quote-mark">“</div>
+          <div class="section-kicker" data-en="A Quranic reminder" data-bn="কুরআনের স্মরণিকা">A Quranic reminder</div>
+          <p class="quote-text" data-en="Fasting has been prescribed for you as it was prescribed for those before you, so that you may become mindful of Allah." data-bn="তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর, যাতে তোমরা তাকওয়া অর্জন করতে পারো।">Fasting has been prescribed for you as it was prescribed for those before you, so that you may become mindful of Allah.</p>
+          <div class="source">Source: Qur’an · Surah Al-Baqarah 2:183</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="prayer">
+      <div class="section-head">
+        <div class="section-kicker" data-en="Your local schedule" data-bn="আপনার এলাকার সময়সূচি">Your local schedule</div>
+        <h2 data-en="Prayer Times" data-bn="নামাজের সময়সূচি">Prayer Times</h2>
+        <div class="ornament">✧</div>
+        <p data-en="Timings are calculated by the selected provider. Please follow your local mosque or religious authority if timings differ." data-bn="নির্বাচিত সেবার হিসাব অনুযায়ী সময় দেখানো হয়। সময়ের পার্থক্য থাকলে স্থানীয় মসজিদ বা ধর্মীয় কর্তৃপক্ষের অনুসরণ করুন।">Timings are calculated by the selected provider. Please follow your local mosque or religious authority if timings differ.</p>
+      </div>
+      <div class="prayer-panel">
+        <div class="prayer-top">
+          <div><h3 id="cityTitle">Mymensingh, Bangladesh</h3><div class="muted" id="prayerDate">Loading local date…</div></div>
+          <div class="muted" id="methodInfo">Calculation: Karachi · Hanafi Asr</div>
+        </div>
+        <form class="location-form" id="cityForm">
+          <label for="cityInput" class="muted" style="align-self:center">City</label>
+          <input id="cityInput" value="Mymensingh" maxlength="60" autocomplete="address-level2" aria-label="Enter city">
+          <button class="btn primary" type="submit" data-en="Update" data-bn="আপডেট">Update</button>
+        </form>
+        <div class="prayers" id="prayerGrid">
+          <div class="prayer"><span>Fajr</span><strong>--:--</strong></div><div class="prayer"><span>Sunrise</span><strong>--:--</strong></div><div class="prayer"><span>Dhuhr</span><strong>--:--</strong></div><div class="prayer"><span>Asr</span><strong>--:--</strong></div><div class="prayer"><span>Maghrib</span><strong>--:--</strong></div><div class="prayer"><span>Isha</span><strong>--:--</strong></div>
+        </div>
+        <div class="status" id="prayerStatus" role="status">Fetching prayer times…</div>
+        <div class="muted">Data source: AlAdhan API · Method 1 (Karachi) · Hanafi Asr. Not an official local timetable.</div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="greeting">
+      <div class="section-head">
+        <div class="section-kicker" data-en="Make it personal" data-bn="শুভেচ্ছায় যোগ করুন নিজের ছোঁয়া">Make it personal</div>
+        <h2 data-en="Create Your Greeting" data-bn="আপনার শুভেচ্ছা তৈরি করুন">Create Your Greeting</h2>
+        <div class="ornament">☾</div>
+        <p data-en="Add a name and share a little Ramadan warmth with someone." data-bn="একটি নাম যোগ করে প্রিয়জনের সঙ্গে রমজানের শুভেচ্ছা ভাগ করে নিন।">Add a name and share a little Ramadan warmth with someone.</p>
+      </div>
+      <div class="personal-card">
+        <label for="nameInput" class="muted" data-en="Who is this greeting for?" data-bn="কার জন্য এই শুভেচ্ছা?">Who is this greeting for?</label><br>
+        <input class="name-input" id="nameInput" type="text" maxlength="40" placeholder="Enter a name / নাম লিখুন" autocomplete="off">
+        <div class="preview" id="greetingPreview">Ramadan Mubarak!</div>
+        <p class="muted" id="greetingSub">May your days be filled with peace, patience and blessings.</p>
+        <div class="status" id="greetingSms" aria-live="polite" style="max-width:650px;margin:18px auto 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.13);white-space:pre-line;line-height:1.65;text-align:center">Ramadan Mubarak!&#10;May this blessed month bring peace, mercy and blessings to your life.</div>
+        <div class="personal-actions">
+          <button class="btn primary" id="shareBtn" type="button" data-en="Share greeting ↗" data-bn="শুভেচ্ছা শেয়ার করুন ↗">Share greeting ↗</button>
+          <button class="btn ghost" id="copyBtn" type="button" data-en="Copy message" data-bn="মেসেজ কপি করুন">Copy message</button>
+          <button class="btn ghost" id="resetBtn" type="button" data-en="Reset" data-bn="মুছুন">Reset</button>
+        </div>
+        <div class="status" id="shareStatus" role="status"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>☾ Ramadan Mubarak 2027</strong>
+    <div class="footer-credit">Made with care by <strong>Mehedi Hassan Nishad</strong></div>
+    <div style="margin-top:12px">May this month bring peace, mercy and countless blessings.</div>
+  </footer>
+  <button class="backtop" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* ===================== CENTRAL CONFIG =====================
+       Ramadan countdown target: estimated first fasting day in Bangladesh.
+       Confirm the date against the official moon-sighting announcement before launch.
+       Prayer method: AlAdhan method 1 (Karachi), Hanafi Asr (school=1).
+       Optional audio: set AUDIO_URL to a licensed audio file URL/path.
+    =========================================================== */
+    const CONFIG = {
+      title: "Ramadan Mubarak 2027",
+      developer: "Mehedi Hassan Nishad",
+      ramadanTarget: "2027-02-08T00:00:00+06:00",
+      targetLabel: "Estimated start · Bangladesh",
+      timezone: "Asia/Dhaka",
+      defaultLanguage: "en",
+      defaultTheme: "night",
+      defaultCity: "Mymensingh",
+      country: "Bangladesh",
+      prayerMethod: 1,
+      asrSchool: 1,
+      audioUrl: ""
+    };
+
+
+    const $ = (id) => document.getElementById(id);
+    const incomingName = (new URLSearchParams(location.search).get("name") || "").trim().slice(0,40);
+    const hasPersonalName = incomingName.length > 0;
+    if(incomingName) $("nameInput").value = incomingName;
+    if(hasPersonalName) $("enterBtn").innerHTML = 'See Your Greeting <span>✦</span>';
+
+    // Always begin at the top on a fresh load or refresh.
+    if("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0,0);
+    let language = CONFIG.defaultLanguage;
+    let city = CONFIG.defaultCity;
+    let cachedPrayer = null;
+
+    // Intro: personalized links change the action into a guided greeting journey.
+    function openGreetingJourney(){
+      $("intro").classList.add("hide");
+      if(hasPersonalName){
+        // Smoothly travel from the beginning through the full page to the personalized SMS.
+        window.setTimeout(()=>{
+          const target=$("greeting");
+          target.scrollIntoView({
+            behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",
+            block:"start"
+          });
+        },180);
+      }
+    }
+    $("enterBtn").addEventListener("click", openGreetingJourney);
+    $("skipIntro").addEventListener("click", openGreetingJourney);
+    // Do not auto-dismiss: the visitor chooses when to begin.
+
+    // Small decorative star field; static under reduced-motion preference.
+    (function createStars(){
+      const root = $("stars");
+      for(let i=0;i<55;i++){
+        const s=document.createElement("i"); s.className="star";
+        s.style.left=(Math.random()*100)+"%"; s.style.top=(Math.random()*100)+"%";
+        s.style.animationDelay=(Math.random()*4)+"s"; s.style.animationDuration=(3+Math.random()*4)+"s";
+        root.appendChild(s);
+      }
+    })();
+
+    // Bilingual UI text.
+    function setLanguage(next){
+      language=next;
+      document.documentElement.lang=next==="bn"?"bn":"en";
+      document.body.classList.toggle("bn",next==="bn");
+      document.querySelectorAll("[data-en][data-bn]").forEach(el=>{
+        el.textContent=next==="bn"?el.dataset.bn:el.dataset.en;
+      });
+      $("langBtn").textContent=next==="bn"?"English":"বাংলা";
+      $("heroSubtitle").textContent=next==="bn"
+        ?"এই পবিত্র মাস আপনার হৃদয়ে শান্তি, ঘরে আলো এবং প্রতিটি মুহূর্তে বরকত বয়ে আনুক।"
+        :"May this Ramadan bring peace to your heart, light to your home, and blessings to every moment.";
+      $("greetingSub").textContent=next==="bn"
+        ?"আপনার প্রতিটি দিন শান্তি, ধৈর্য ও বরকতে ভরে উঠুক।"
+        :"May your days be filled with peace, patience and blessings.";
+      updateGreeting();
+      try{localStorage.setItem("ramadan-language",next)}catch(e){}
+    }
+    $("langBtn").addEventListener("click",()=>setLanguage(language==="en"?"bn":"en"));
+
+    // Day/night palette.
+    function setTheme(theme){
+      document.documentElement.classList.toggle("day",theme==="day");
+      $("themeBtn").textContent=theme==="day"?"☾ Night":"☼ Day";
+      try{localStorage.setItem("ramadan-theme",theme)}catch(e){}
+    }
+    $("themeBtn").addEventListener("click",()=>{
+      setTheme(document.documentElement.classList.contains("day")?"night":"day");
+    });
+    try{
+      const savedLang=localStorage.getItem("ramadan-language");
+      const savedTheme=localStorage.getItem("ramadan-theme");
+      if(savedLang==="bn")setLanguage("bn");
+      setTheme(savedTheme==="day"?"day":CONFIG.defaultTheme);
+    }catch(e){setTheme(CONFIG.defaultTheme)}
+
+    // Countdown. Change CONFIG.ramadanTarget after local confirmation.
+    const target=Date.parse(CONFIG.ramadanTarget);
+    const pad=n=>String(n).padStart(2,"0");
+    function updateCountdown(){
+      if(!Number.isFinite(target)){
+        $("countLabel").textContent=language==="bn"?"তারিখ নির্ধারিত হয়নি":"Date not configured";
+        ["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="--");
+        return;
+      }
+      let diff=target-Date.now();
+      if(diff<=0){
+        ["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");
+        $("countLabel").textContent=language==="bn"?"রমজান মোবারক":"Ramadan Mubarak";
+        $("dateNotice").textContent=language==="bn"
+          ?"রমজানের শুরু স্থানীয় চাঁদ দেখা ও সরকারি ঘোষণার ওপর নির্ভরশীল।"
+          :"The local start remains subject to moon sighting and the official announcement.";
+        return;
+      }
+      const days=Math.floor(diff/86400000); diff%=86400000;
+      const hours=Math.floor(diff/3600000); diff%=3600000;
+      const minutes=Math.floor(diff/60000); const seconds=Math.floor((diff%60000)/1000);
+      $("days").textContent=days; $("hours").textContent=pad(hours);
+      $("minutes").textContent=pad(minutes); $("seconds").textContent=pad(seconds);
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    // Prayer times: public AlAdhan API. A previous successful result is retained in memory.
+    const prayerNames=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+    function renderPrayer(times){
+      $("prayerGrid").replaceChildren();
+      prayerNames.forEach(name=>{
+        const card=document.createElement("div");card.className="prayer";
+        const label=document.createElement("span");label.textContent=name;
+        const value=document.createElement("strong");value.textContent=(times[name]||"--:--").split(" ")[0];
+        card.append(label,value);$("prayerGrid").appendChild(card);
+      });
+    }
+    async function loadPrayerTimes(){
+      const safeCity=city.trim();
+      if(!safeCity){$("prayerStatus").textContent="Please enter a city name.";return}
+      $("cityTitle").textContent=safeCity+", "+CONFIG.country;
+      $("prayerStatus").textContent=language==="bn"?"নামাজের সময় আনা হচ্ছে…":"Fetching prayer times…";
+      const date=new Date();
+      const datePath=[date.getDate(),date.getMonth()+1,date.getFullYear()].map((v,i)=>i<2?String(v).padStart(2,"0"):v).join("-");
+      const url=`https://api.aladhan.com/v1/timingsByCity/${datePath}?city=${encodeURIComponent(safeCity)}&country=${encodeURIComponent(CONFIG.country)}&method=${CONFIG.prayerMethod}&school=${CONFIG.asrSchool}`;
+      try{
+        const response=await fetch(url,{headers:{Accept:"application/json"}});
+        if(!response.ok)throw new Error("Prayer service unavailable");
+        const json=await response.json();
+        if(json.code!==200||!json.data?.timings)throw new Error("No prayer timings returned");
+        cachedPrayer=json.data.timings;renderPrayer(cachedPrayer);
+        const readable=json.data.date?.readable||new Date().toLocaleDateString();
+        $("prayerDate").textContent=readable+" · "+CONFIG.timezone;
+        $("prayerStatus").textContent=language==="bn"?"সময় হালনাগাদ হয়েছে।":"Prayer times updated successfully.";
+      }catch(error){
+        if(cachedPrayer){renderPrayer(cachedPrayer);$("prayerStatus").textContent=language==="bn"?"সেবা পাওয়া যাচ্ছে না; সর্বশেষ পাওয়া সময় দেখানো হচ্ছে।":"Service unavailable; showing the last timings fetched during this session."}
+        else{$("prayerStatus").textContent=language==="bn"?"সময় আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা স্থানীয় মসজিদের সময় অনুসরণ করুন।":"Could not load timings. Check your connection or follow your local mosque timetable."}
+      }
+    }
+    $("cityForm").addEventListener("submit",e=>{
+      e.preventDefault();city=$("cityInput").value.slice(0,60).trim();loadPrayerTimes();
+    });
+    loadPrayerTimes();
+
+    // Personalized greeting: textContent only; no HTML injection or server submission.
+    function updateGreeting(){
+      const name=$("nameInput").value.trim().slice(0,40);
+      if(language==="bn"){
+        const title=name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!";
+        const wish="এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও বরকত বয়ে আনুক।";
+        $("greetingPreview").textContent=title;
+        $("greetingSms").textContent=title+"\n"+wish;
+      }else{
+        const title=name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!";
+        const wish="May this blessed month bring peace, mercy and blessings to your life.";
+        $("greetingPreview").textContent=title;
+        $("greetingSms").textContent=title+"\n"+wish;
+      }
+    }
+    $("nameInput").addEventListener("input",updateGreeting);
+    updateGreeting();
+    function shareMessage(){
+      const name=$("nameInput").value.trim().slice(0,40);
+      const greeting=language==="bn"
+        ?(name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!")
+        :(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!");
+      const wish=language==="bn"
+        ?"এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও বরকত বয়ে আনুক।"
+        :"May this blessed month bring peace, mercy and blessings to your life.";
+      const shareUrl=new URL(location.href);
+      if(name) shareUrl.searchParams.set("name",name);
+      else shareUrl.searchParams.delete("name");
+      return `${greeting}\n${wish}\n${shareUrl.toString()}`;
+    }
+    async function copyText(text){
+      try{await navigator.clipboard.writeText(text);return true}
+      catch(e){
+        const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";
+        document.body.appendChild(field);field.select();
+        let ok=false;try{ok=document.execCommand("copy")}catch(err){}
+        field.remove();return ok;
+      }
+    }
+    $("copyBtn").addEventListener("click",async()=>{
+      const ok=await copyText(shareMessage());
+      $("shareStatus").textContent=ok?(language==="bn"?"মেসেজ কপি হয়েছে।":"Message copied."):(language==="bn"?"কপি করা যায়নি।":"Could not copy the message.");
+    });
+    $("shareBtn").addEventListener("click",async()=>{
+      const text=shareMessage();
+      if(navigator.share){
+        try{await navigator.share({title:CONFIG.title,text});$("shareStatus").textContent=language==="bn"?"শেয়ার মেনু খোলা হয়েছে।":"Share sheet opened."}
+        catch(e){if(e.name!=="AbortError")$("shareStatus").textContent=language==="bn"?"শেয়ার করা যায়নি।":"Sharing was not completed."}
+      }else{
+        const ok=await copyText(text);
+        $("shareStatus").textContent=ok?(language==="bn"?"শেয়ার সুবিধা নেই; মেসেজ কপি হয়েছে।":"Share is unavailable; message copied."):(language==="bn"?"শেয়ার বা কপি করা যায়নি।":"Sharing and copying are unavailable.");
+      }
+    });
+    $("resetBtn").addEventListener("click",()=>{
+      $("nameInput").value="";updateGreeting();$("shareStatus").textContent="";
+    });
+
+    // Scroll reveal and back-to-top.
+    if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}});
+      },{threshold:.12});
+      document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+    }else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"))}
+    $("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+
+    // Optional audio hook: set CONFIG.audioUrl to a licensed asset before enabling.
+    // No audio is loaded or played by default, so there is no unexpected autoplay.
+    if(CONFIG.audioUrl){
+      const audio=new Audio(CONFIG.audioUrl);audio.loop=true;audio.preload="none";
+      const control=document.createElement("button");control.className="backtop";control.style.right="70px";
+      control.style.width="auto";control.style.borderRadius="24px";control.style.padding="0 13px";
+      control.textContent="♫ Play";control.setAttribute("aria-label","Play or pause background audio");
+      document.body.appendChild(control);
+      control.addEventListener("click",async()=>{
+        if(audio.paused){try{await audio.play();control.textContent="Ⅱ Pause"}catch(e){control.textContent="♫ Unavailable"}}
+        else{audio.pause();control.textContent="♫ Play"}
+      });
+    }
+  </script>
+</body>
+</html>
