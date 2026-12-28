@@ -346,13 +346,10 @@
           <canvas id="greetingCanvas" class="greeting-image"></canvas>
           <img id="greetingArtwork" src="ramadan-greeting-card.webp" alt="" style="display:none">
         </figure>
-        <p class="card-sms" id="greetingSms" aria-live="polite">Ramadan Mubarak!&#10;May this blessed month bring peace, mercy and blessings to your life.</p>
         <div class="personal-actions">
-          <button class="btn primary" id="shareBtn" type="button" data-en="Share greeting ↗" data-bn="শুভেচ্ছা শেয়ার করুন ↗">Share greeting ↗</button>
-          <button class="btn ghost" id="copyBtn" type="button" data-en="Copy message" data-bn="মেসেজ কপি করুন">Copy message</button>
-          <button class="btn ghost" id="resetBtn" type="button" data-en="Reset" data-bn="মুছুন">Reset</button>
+          <button class="btn primary" id="downloadCardBtn" type="button" data-en="Download Greeting Card ↓" data-bn="শুভেচ্ছা কার্ড ডাউনলোড করুন ↓">Download Greeting Card ↓</button>
         </div>
-        <div class="status" id="shareStatus" role="status"></div>
+        <div class="status" id="downloadStatus" role="status" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -597,8 +594,10 @@
       if(document.fonts && document.fonts.ready) await document.fonts.ready;
       if(renderVersion !== greetingRenderVersion || !cardImage.complete || !cardImage.naturalWidth || language !== (isBn ? "bn" : "en")) return;
 
-      let fontSize = Math.round(h * (isBn ? 0.036 : 0.041));
-      const minFontSize = Math.round(h * (isBn ? 0.024 : 0.022));
+      // Slightly enlarge both recipient-name styles while keeping the text
+      // inside the artwork's banner through the existing measured fit logic.
+      let fontSize = Math.round(h * (isBn ? 0.044 : 0.047));
+      const minFontSize = Math.round(h * (isBn ? 0.026 : 0.024));
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isBn ? "#f5df9f" : "#f4d98e";
@@ -621,44 +620,33 @@
     loadCardImage("ramadan-greeting-card.webp");
     $("nameInput").addEventListener("input",updateGreeting);
     updateGreeting();
-    function shareMessage(){
-      const name=$("nameInput").value.trim().slice(0,40);
-      const greeting=language==="bn"
-        ?(name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!")
-        :(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!");
-      const wish=language==="bn"
-        ?"এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও বরকত বয়ে আনুক।"
-        :"May this blessed month bring peace, mercy and blessings to your life.";
-      const shareUrl=new URL(location.href);
-      if(name) shareUrl.searchParams.set("name",name);
-      else shareUrl.searchParams.delete("name");
-      return `${greeting}\n${wish}\n${shareUrl.toString()}`;
-    }
-    async function copyText(text){
-      try{await navigator.clipboard.writeText(text);return true}
-      catch(e){
-        const field=document.createElement("textarea");field.value=text;field.style.position="fixed";field.style.opacity="0";
-        document.body.appendChild(field);field.select();
-        let ok=false;try{ok=document.execCommand("copy")}catch(err){}
-        field.remove();return ok;
+    // Download the exact personalized artwork currently shown on the canvas.
+    // The downloaded PNG includes the selected language artwork and recipient name.
+    $("downloadCardBtn").addEventListener("click", async () => {
+      const canvas = $("greetingCanvas");
+      const name = $("nameInput").value.trim().slice(0, 40);
+      const safeName = (name || (language === "bn" ? "Ramadan-Mubarak" : "Ramadan-Mubarak"))
+        .replace(/[^\p{L}\p{N}-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+      const filename = `Ramadan-Mubarak-2027-${safeName || "Greeting"}.png`;
+      const status = $("downloadStatus");
+      if (!canvas || !canvas.width || !canvas.height) {
+        status.textContent = language === "bn" ? "কার্ডটি প্রস্তুত হচ্ছে। একটু পরে আবার চেষ্টা করুন।" : "The card is still loading. Please try again in a moment.";
+        return;
       }
-    }
-    $("copyBtn").addEventListener("click",async()=>{
-      const ok=await copyText(shareMessage());
-      $("shareStatus").textContent=ok?(language==="bn"?"মেসেজ কপি হয়েছে।":"Message copied."):(language==="bn"?"কপি করা যায়নি।":"Could not copy the message.");
-    });
-    $("shareBtn").addEventListener("click",async()=>{
-      const text=shareMessage();
-      if(navigator.share){
-        try{await navigator.share({title:CONFIG.title,text});$("shareStatus").textContent=language==="bn"?"শেয়ার মেনু খোলা হয়েছে।":"Share sheet opened."}
-        catch(e){if(e.name!=="AbortError")$("shareStatus").textContent=language==="bn"?"শেয়ার করা যায়নি।":"Sharing was not completed."}
-      }else{
-        const ok=await copyText(text);
-        $("shareStatus").textContent=ok?(language==="bn"?"শেয়ার সুবিধা নেই; মেসেজ কপি হয়েছে।":"Share is unavailable; message copied."):(language==="bn"?"শেয়ার বা কপি করা যায়নি।":"Sharing and copying are unavailable.");
+      try {
+        const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("PNG export failed")), "image/png"));
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        status.textContent = language === "bn" ? "আপনার শুভেচ্ছা কার্ড ডাউনলোড হয়েছে।" : "Your greeting card has been downloaded.";
+      } catch (error) {
+        status.textContent = language === "bn" ? "ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।" : "Download failed. Please try again.";
       }
-    });
-    $("resetBtn").addEventListener("click",()=>{
-      $("nameInput").value="";updateGreeting();$("shareStatus").textContent="";
     });
 
     // Scroll reveal and back-to-top.
