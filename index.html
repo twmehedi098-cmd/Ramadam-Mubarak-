@@ -11,7 +11,7 @@
   <title>Ramadan Mubarak 2027 — Mehedi Hassan Nishad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Great+Vibes&family=Galada&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --emerald-950:#062b24; --emerald-900:#083a30; --emerald-800:#105343;
@@ -589,7 +589,7 @@
       const y = h * 0.466;
       const maxWidth = w * (isBn ? 0.235 : 0.255);
       const fontFamily = isBn
-        ? '"Noto Serif Bengali", "Noto Sans Bengali", sans-serif'
+        ? '"Galada", "Noto Serif Bengali", "Noto Sans Bengali", sans-serif'
         : '"Great Vibes", "Cormorant Garamond", Georgia, serif';
 
       // Wait for web fonts before measuring; otherwise the first render can
@@ -597,8 +597,8 @@
       if(document.fonts && document.fonts.ready) await document.fonts.ready;
       if(renderVersion !== greetingRenderVersion || !cardImage.complete || !cardImage.naturalWidth || language !== (isBn ? "bn" : "en")) return;
 
-      let fontSize = Math.round(h * (isBn ? 0.026 : 0.041));
-      const minFontSize = Math.round(h * (isBn ? 0.017 : 0.022));
+      let fontSize = Math.round(h * (isBn ? 0.036 : 0.041));
+      const minFontSize = Math.round(h * (isBn ? 0.024 : 0.022));
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isBn ? "#f5df9f" : "#f4d98e";
@@ -607,7 +607,7 @@
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 1;
       do {
-        ctx.font = `${isBn ? 500 : 600} ${fontSize}px ${fontFamily}`;
+        ctx.font = `${isBn ? 400 : 600} ${fontSize}px ${fontFamily}`;
         if(ctx.measureText(name).width <= maxWidth || fontSize <= minFontSize) break;
         fontSize -= 1;
       } while(fontSize >= minFontSize);
