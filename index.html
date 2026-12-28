@@ -184,46 +184,7 @@
     @media(max-width:800px){.nav-links{display:none}.grid-2{grid-template-columns:1fr}.prayers{grid-template-columns:repeat(3,1fr)}.hero{min-height:700px}.moon-scene{right:5%;top:12%;opacity:.55}.arch{height:175px}}
     @media(max-width:480px){.nav{padding:10px 14px}.brand{font-size:1.05rem}.nav-actions{gap:5px}.nav-btn{padding:7px 9px;font-size:.72rem}.hero{padding:95px 18px 130px;min-height:680px}.hero h1{font-size:3.3rem}.lantern{scale:.75}.countdown{gap:7px}.time-box{padding:14px 3px;border-radius:12px}.time-box span{font-size:.56rem;letter-spacing:.06em}.section{padding:68px 16px}.prayer-panel{padding:20px 14px}.prayer{padding:12px 4px}.prayer strong{font-size:1.1rem}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  
 
-  
-    .greeting-image-wrap{position:relative}
-    .name-overlay{
-      position:absolute;
-      left:54%;
-      top:39.8%;
-      transform:translate(0, -50%);
-      font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
-      font-style:normal;
-      font-weight:600;
-      font-size:clamp(1.25rem, 3.5vw, 1.8rem);
-      color:#f4e8c4;
-      text-shadow:0 1px 2px rgba(0,0,0,.6), 0 0 6px rgba(198,161,91,.3);
-      white-space:nowrap;
-      pointer-events:none;
-      letter-spacing:0.01em;
-      max-width:38%;
-      overflow:hidden;
-      text-overflow:ellipsis;
-      text-align:left;
-      line-height:1.15;
-      z-index:5;
-    }
-    .name-overlay:empty{display:none}
-    @media(max-width:480px){
-      .name-overlay{font-size:1rem; left:52%; top:39.5%; max-width:42%}
-    }
-    body.bn .name-overlay{
-      font-family:var(--bn), "Noto Sans Bengali", sans-serif;
-      font-style:normal;
-      font-weight:500;
-      letter-spacing:0;
-      left:56%;
-      top:39.2%;
-      font-size:clamp(1.05rem, 3.2vw, 1.55rem);
-      color:#f4e8c4;
-    }
-    
 </style>
 </head>
 <body>
@@ -605,7 +566,9 @@
       cardImage.onload = () => drawNameOnCard($("nameInput").value.trim());
       cardImage.src = src;
     }
-    function drawNameOnCard(name){
+    let greetingRenderVersion = 0;
+    async function drawNameOnCard(name){
+      const renderVersion = ++greetingRenderVersion;
       const canvas = $("greetingCanvas");
       if(!canvas || !cardImage.complete || !cardImage.naturalWidth) return;
       const ctx = canvas.getContext("2d");
@@ -615,22 +578,41 @@
       canvas.height = h;
       ctx.drawImage(cardImage, 0, 0);
       if(!name) return;
+
       const isBn = language === "bn";
-      // Position: after the comma in the banner
-      // English: name starts ~48% from left, vertically centered in banner (~39.5%)
-      // Bengali: name starts ~52% from left, vertically ~39%
-      const x = isBn ? w * 0.50 : w * 0.48;
-      const y = isBn ? h * 0.392 : h * 0.395;
-      ctx.font = isBn
-        ? `500 ${Math.round(h*0.028)}px "Noto Sans Bengali", sans-serif`
-        : `600 ${Math.round(h*0.032)}px "Cormorant Garamond", Georgia, serif`;
-      ctx.fillStyle = "#f4e8c4";
+      // Both artworks use the same banner height, but the printed text ends
+      // at slightly different horizontal positions. Coordinates are in the
+      // original 1121 × 1403 artwork space, so they remain responsive.
+      const x = w * (isBn ? 0.555 : 0.545);
+      const y = h * 0.445;
+      const maxWidth = w * (isBn ? 0.285 : 0.295);
+      const fontFamily = isBn ? '"Noto Sans Bengali", sans-serif' : '"Cormorant Garamond", Georgia, serif';
+
+      // Wait for web fonts before measuring; otherwise the first render can
+      // use a fallback font and place/size the name differently.
+      if(document.fonts && document.fonts.ready) await document.fonts.ready;
+      if(renderVersion !== greetingRenderVersion || !cardImage.complete || !cardImage.naturalWidth || language !== (isBn ? "bn" : "en")) return;
+
+      let fontSize = Math.round(h * (isBn ? 0.027 : 0.029));
+      const minFontSize = Math.round(h * 0.016);
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0,0,0,0.5)";
-      ctx.shadowBlur = 4;
+      ctx.fillStyle = "#f4e8c4";
+      ctx.shadowColor = "rgba(0,0,0,0.58)";
+      ctx.shadowBlur = 3;
+      ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 1;
+      do {
+        ctx.font = `${isBn ? 500 : 600} ${fontSize}px ${fontFamily}`;
+        if(ctx.measureText(name).width <= maxWidth || fontSize <= minFontSize) break;
+        fontSize -= 1;
+      } while(fontSize >= minFontSize);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, h * 0.418, maxWidth, h * 0.055);
+      ctx.clip();
       ctx.fillText(name, x, y);
+      ctx.restore();
     }
     loadCardImage("ramadan-greeting-card.webp");
     $("nameInput").addEventListener("input",updateGreeting);
