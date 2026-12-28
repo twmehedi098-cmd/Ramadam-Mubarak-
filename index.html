@@ -11,7 +11,7 @@
   <title>Ramadan Mubarak 2027 — Mehedi Hassan Nishad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --emerald-950:#062b24; --emerald-900:#083a30; --emerald-800:#105343;
@@ -580,26 +580,30 @@
       if(!name) return;
 
       const isBn = language === "bn";
-      // Both artworks use the same banner height, but the printed text ends
-      // at slightly different horizontal positions. Coordinates are in the
-      // original 1121 × 1403 artwork space, so they remain responsive.
-      const x = w * (isBn ? 0.555 : 0.545);
-      const y = h * 0.445;
-      const maxWidth = w * (isBn ? 0.285 : 0.295);
-      const fontFamily = isBn ? '"Noto Sans Bengali", sans-serif' : '"Cormorant Garamond", Georgia, serif';
+      // Position the recipient name in the open right-hand side of the
+      // artwork's gold banner. Coordinates are proportional to the source
+      // image, so the placement stays identical on mobile and desktop.
+      // The name is intentionally a little lower and farther right than
+      // the previous version, matching the supplied visual reference.
+      const x = w * (isBn ? 0.605 : 0.585);
+      const y = h * 0.466;
+      const maxWidth = w * (isBn ? 0.235 : 0.255);
+      const fontFamily = isBn
+        ? '"Noto Serif Bengali", "Noto Sans Bengali", sans-serif'
+        : '"Great Vibes", "Cormorant Garamond", Georgia, serif';
 
       // Wait for web fonts before measuring; otherwise the first render can
       // use a fallback font and place/size the name differently.
       if(document.fonts && document.fonts.ready) await document.fonts.ready;
       if(renderVersion !== greetingRenderVersion || !cardImage.complete || !cardImage.naturalWidth || language !== (isBn ? "bn" : "en")) return;
 
-      let fontSize = Math.round(h * (isBn ? 0.027 : 0.029));
-      const minFontSize = Math.round(h * 0.016);
+      let fontSize = Math.round(h * (isBn ? 0.026 : 0.041));
+      const minFontSize = Math.round(h * (isBn ? 0.017 : 0.022));
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#f4e8c4";
+      ctx.fillStyle = isBn ? "#f5df9f" : "#f4d98e";
       ctx.shadowColor = "rgba(0,0,0,0.58)";
-      ctx.shadowBlur = 3;
+      ctx.shadowBlur = 5;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 1;
       do {
@@ -609,7 +613,7 @@
       } while(fontSize >= minFontSize);
       ctx.save();
       ctx.beginPath();
-      ctx.rect(x, h * 0.418, maxWidth, h * 0.055);
+      ctx.rect(x, h * 0.435, maxWidth, h * 0.065);
       ctx.clip();
       ctx.fillText(name, x, y);
       ctx.restore();
