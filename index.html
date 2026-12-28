@@ -534,24 +534,9 @@
     });
     loadPrayerTimes();
 
-    // Personalized greeting: textContent only; no HTML injection or server submission.
+    // Personalized greeting: render the entered name directly onto the selected artwork.
     function updateGreeting(){
       const name=$("nameInput").value.trim().slice(0,40);
-      const preview=$("greetingPreview");
-      const wishEl=$("cardWish");
-      if(language==="bn"){
-        const title=name?`রমজানের শুভেচ্ছা, ${name}`:"আপনার জন্য রমজানের শুভেচ্ছা";
-        const wish="এই পবিত্র মাস আপনার জীবনে শান্তি, রহমত ও অফুরন্ত বরকত বয়ে আনুক।";
-        if(preview) preview.textContent=title;
-        if(wishEl) wishEl.textContent=wish;
-        $("greetingSms").textContent=(name?`রমজান মোবারক, ${name}!`:"রমজান মোবারক!")+"\n"+wish;
-      }else{
-        const title=name?`For ${name}, with warm wishes`:"Wishing you a blessed Ramadan";
-        const wish="May this blessed month bring peace to your heart, mercy to your home, and countless blessings to your life.";
-        if(preview) preview.textContent=title;
-        if(wishEl) wishEl.textContent=wish;
-        $("greetingSms").textContent=(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!")+"\n"+wish;
-      }
       drawNameOnCard(name);
     }
     
