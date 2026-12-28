@@ -120,6 +120,7 @@
       background:#062c25;box-shadow:0 18px 55px #0006,0 0 0 5px #d9bd7812;
     }
     .greeting-image{display:block;width:100%;height:auto;object-fit:contain}
+    #greetingCanvas{display:block;width:100%;height:auto}
 
     /* Premium shareable Ramadan greeting card */
     .greeting-art{
@@ -189,37 +190,38 @@
     .greeting-image-wrap{position:relative}
     .name-overlay{
       position:absolute;
-      left:52%;
-      top:46%;
+      left:54%;
+      top:39.8%;
       transform:translate(0, -50%);
       font-family:"Cormorant Garamond", Georgia, "Times New Roman", serif;
       font-style:normal;
       font-weight:600;
-      font-size:clamp(1.35rem, 3.8vw, 1.95rem);
-      color:#f6f0e3;
-      text-shadow:0 1px 2px rgba(0,0,0,.5);
+      font-size:clamp(1.25rem, 3.5vw, 1.8rem);
+      color:#f4e8c4;
+      text-shadow:0 1px 2px rgba(0,0,0,.6), 0 0 6px rgba(198,161,91,.3);
       white-space:nowrap;
       pointer-events:none;
       letter-spacing:0.01em;
-      max-width:36%;
+      max-width:38%;
       overflow:hidden;
       text-overflow:ellipsis;
       text-align:left;
-      line-height:1.1;
+      line-height:1.15;
+      z-index:5;
     }
     .name-overlay:empty{display:none}
     @media(max-width:480px){
-      .name-overlay{font-size:1.1rem; left:50%; top:45.5%; max-width:40%}
+      .name-overlay{font-size:1rem; left:52%; top:39.5%; max-width:42%}
     }
     body.bn .name-overlay{
       font-family:var(--bn), "Noto Sans Bengali", sans-serif;
       font-style:normal;
       font-weight:500;
       letter-spacing:0;
-      left:54%;
-      top:45.5%;
-      font-size:clamp(1.15rem, 3.4vw, 1.7rem);
-      color:#f6f0e3;
+      left:56%;
+      top:39.2%;
+      font-size:clamp(1.05rem, 3.2vw, 1.55rem);
+      color:#f4e8c4;
     }
     
 </style>
@@ -380,10 +382,8 @@
         <label for="nameInput" class="muted" data-en="Who is this greeting for?" data-bn="কার জন্য এই শুভেচ্ছা?">Who is this greeting for?</label><br>
         <input class="name-input" id="nameInput" type="text" maxlength="40" placeholder="Enter a name / নাম লিখুন" autocomplete="off">
         <figure class="greeting-image-wrap">
-          <img class="greeting-image" id="greetingArtwork"
-               src="ramadan-greeting-card.webp"
-               alt="Royal emerald and antique gold Ramadan Mubarak 2027 greeting card">
-          <div class="name-overlay" id="nameOverlay"></div>
+          <canvas id="greetingCanvas" class="greeting-image"></canvas>
+          <img id="greetingArtwork" src="ramadan-greeting-card.webp" alt="" style="display:none">
         </figure>
         <p class="card-sms" id="greetingSms" aria-live="polite">Ramadan Mubarak!&#10;May this blessed month bring peace, mercy and blessings to your life.</p>
         <div class="personal-actions">
@@ -489,13 +489,8 @@
         ?"আপনার প্রতিটি দিন শান্তি, ধৈর্য ও বরকতে ভরে উঠুক।"
         :"May your days be filled with peace, patience and blessings.";
       // Switch greeting card image based on language
-      const cardImg=$("greetingArtwork");
-      if(cardImg){
-        cardImg.src = next==="bn" ? "ramadan-greeting-card-bn.webp" : "ramadan-greeting-card.webp";
-        cardImg.alt = next==="bn"
-          ? "রমজান মোবারক ২০২৭ বাংলা শুভেচ্ছা কার্ড"
-          : "Royal emerald and antique gold Ramadan Mubarak 2027 greeting card";
-      }
+      const newSrc = next==="bn" ? "ramadan-greeting-card-bn.webp" : "ramadan-greeting-card.webp";
+      loadCardImage(newSrc);
       updateGreeting();
       try{localStorage.setItem("ramadan-language",next)}catch(e){}
     }
@@ -599,9 +594,45 @@
         if(wishEl) wishEl.textContent=wish;
         $("greetingSms").textContent=(name?`Ramadan Mubarak, ${name}!`:"Ramadan Mubarak!")+"\n"+wish;
       }
-      const overlay=$("nameOverlay");
-      if(overlay) overlay.textContent=name||"";
+      drawNameOnCard(name);
     }
+    
+    // Canvas-based name rendering for precise placement
+    let cardImage = new Image();
+    cardImage.crossOrigin = "anonymous";
+    function loadCardImage(src){
+      cardImage = new Image();
+      cardImage.onload = () => drawNameOnCard($("nameInput").value.trim());
+      cardImage.src = src;
+    }
+    function drawNameOnCard(name){
+      const canvas = $("greetingCanvas");
+      if(!canvas || !cardImage.complete || !cardImage.naturalWidth) return;
+      const ctx = canvas.getContext("2d");
+      const w = cardImage.naturalWidth;
+      const h = cardImage.naturalHeight;
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(cardImage, 0, 0);
+      if(!name) return;
+      const isBn = language === "bn";
+      // Position: after the comma in the banner
+      // English: name starts ~48% from left, vertically centered in banner (~39.5%)
+      // Bengali: name starts ~52% from left, vertically ~39%
+      const x = isBn ? w * 0.50 : w * 0.48;
+      const y = isBn ? h * 0.392 : h * 0.395;
+      ctx.font = isBn
+        ? `500 ${Math.round(h*0.028)}px "Noto Sans Bengali", sans-serif`
+        : `600 ${Math.round(h*0.032)}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillStyle = "#f4e8c4";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(0,0,0,0.5)";
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetY = 1;
+      ctx.fillText(name, x, y);
+    }
+    loadCardImage("ramadan-greeting-card.webp");
     $("nameInput").addEventListener("input",updateGreeting);
     updateGreeting();
     function shareMessage(){
